@@ -1,0 +1,41 @@
+diff --git a/Program.cs b/Program.cs
+index fb0a9f7..191416b 100644
+--- a/Program.cs
++++ b/Program.cs
+@@ -22,7 +22,7 @@ namespace ShopCart
+                     break;
+ 
+                 case "2":
+-
++                    ShowCart.Execute(products);
+                     break;
+ 
+                 case "3":
+diff --git a/ShowCart.cs b/ShowCart.cs
+new file mode 100644
+index 0000000..f9fbecf
+--- /dev/null
++++ b/ShowCart.cs
+@@ -0,0 +1,22 @@
++using ShopCart.Models;
++
++namespace ShopCart
++{
++    internal static class ShowCart
++    {
++        public static void Execute(List<Product> products)
++        {
++            if (products.Count == 0)
++            {
++                Console.WriteLine("Корзина пуста.");
++                return;
++            }
++
++            for (int i = 0; i < products.Count; i++)
++            {
++                Product product = products[i];
++                Console.WriteLine($"{i + 1}. {product.Name} — {product.Price}");
++            }
++        }
++    }
++}
